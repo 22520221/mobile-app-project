@@ -1,0 +1,552 @@
+.books-page {
+  width: 100%;
+}
+
+.books-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.books-heading h1 {
+  font-size: 26px;
+  font-weight: 700;
+  color: #1e293b;
+  letter-spacing: -0.5px;
+  margin: 0 0 7px;
+}
+
+.books-heading p {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.books-refresh-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #475569;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.books-refresh-button:hover {
+  background: #f8fafc;
+}
+
+.books-refresh-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.books-summary {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: fit-content;
+  min-width: 210px;
+  padding: 17px 20px;
+  margin-bottom: 22px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.books-summary-icon {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: #dbeafe;
+  color: #2563eb;
+}
+
+.books-summary span,
+.books-summary strong {
+  display: block;
+}
+
+.books-summary span {
+  color: #64748b;
+  font-size: 11px;
+  margin-bottom: 4px;
+}
+
+.books-summary strong {
+  color: #1e293b;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.books-content {
+  padding: 22px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.books-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.books-search,
+.books-filter {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  color: #94a3b8;
+  background: #ffffff;
+}
+
+.books-search {
+  flex: 1;
+  min-width: 180px;
+}
+
+.books-search input {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  outline: none;
+  color: #334155;
+  background: transparent;
+  font-size: 12px;
+}
+
+.books-search input::placeholder {
+  color: #94a3b8;
+}
+
+.books-filter {
+  min-width: 190px;
+}
+
+.books-filter select {
+  width: 100%;
+  border: none;
+  outline: none;
+  color: #475569;
+  background: transparent;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.books-table-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.books-table-heading h2 {
+  color: #1e293b;
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.books-table-heading p {
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.books-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.books-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.books-table th {
+  padding: 13px 12px;
+  border-top: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.books-table td {
+  padding: 14px 12px;
+  border-bottom: 1px solid #f1f5f9;
+  color: #475569;
+  font-size: 12px;
+}
+
+.books-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+.book-id {
+  color: #64748b;
+  font-weight: 600;
+}
+
+.book-title-cell {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 220px;
+  max-width: 340px;
+}
+
+.book-cover-placeholder {
+  width: 38px;
+  height: 46px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  background: #dbeafe;
+  color: #2563eb;
+}
+
+.book-title-info {
+  min-width: 0;
+}
+
+.book-title-info strong {
+  display: block;
+  overflow: hidden;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+}
+
+.book-title-info span {
+  display: block;
+  max-width: 250px;
+  overflow: hidden;
+  margin-top: 5px;
+  color: #94a3b8;
+  font-size: 10px;
+  text-overflow: ellipsis;
+}
+
+.book-category {
+  display: inline-block;
+  padding: 5px 9px;
+  border-radius: 6px;
+  background: #f3e8ff;
+  color: #9333ea;
+  font-size: 10px;
+}
+
+.book-epub {
+  color: #2563eb;
+  font-size: 11px;
+}
+
+.book-no-epub {
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.books-state {
+  min-height: 230px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  color: #94a3b8;
+  text-align: center;
+  font-size: 12px;
+}
+
+.books-error {
+  color: #dc2626;
+}
+
+.books-error button {
+  padding: 8px 13px;
+  border: 1px solid #fecaca;
+  border-radius: 7px;
+  background: #fef2f2;
+  color: #b91c1c;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.books-loading-icon {
+  animation: books-spin 1s linear infinite;
+}
+
+@keyframes books-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 700px) {
+  .books-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .books-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .books-filter {
+    width: 100%;
+  }
+
+  .books-content {
+    padding: 15px;
+  }
+}
+
+
+/* Nhóm nút trên tiêu đề */
+.books-heading-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.books-add-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  background: #2563eb;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.books-add-button:hover {
+  background: #1d4ed8;
+}
+
+/* Các nút thao tác */
+.book-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.book-edit-button,
+.book-delete-button {
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.book-edit-button {
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.book-edit-button:hover {
+  background: #dbeafe;
+}
+
+.book-delete-button {
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+.book-delete-button:hover {
+  background: #fee2e2;
+}
+
+.book-delete-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Hộp thông báo */
+.books-success {
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  border-radius: 8px;
+  background: #ecfdf5;
+  color: #047857;
+  font-size: 14px;
+}
+
+/* Modal form */
+.book-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(15, 23, 42, 0.55);
+}
+
+.book-modal {
+  width: 100%;
+  max-width: 600px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 24px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+}
+
+.book-modal-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.book-modal-heading h2 {
+  margin: 0 0 6px;
+}
+
+.book-modal-heading p {
+  margin: 0;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.book-modal-close {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 7px;
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+/* Form */
+.book-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.book-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.book-form-group label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.book-form-group label span {
+  color: #dc2626;
+}
+
+.book-form-group input,
+.book-form-group select,
+.book-form-group textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  outline: none;
+  font: inherit;
+  font-size: 14px;
+}
+
+.book-form-group input:focus,
+.book-form-group select:focus,
+.book-form-group textarea:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.book-form-group textarea {
+  resize: vertical;
+}
+
+.book-form-error {
+  margin: 0;
+  color: #dc2626;
+  font-size: 14px;
+}
+
+.book-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.book-form-cancel,
+.book-form-submit {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.book-form-cancel {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.book-form-submit {
+  background: #2563eb;
+  color: white;
+}
+
+.book-form-submit:hover {
+  background: #1d4ed8;
+}
+
+.book-form-submit:disabled,
+.book-form-cancel:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 640px) {
+  .books-heading-actions {
+    flex-wrap: wrap;
+  }
+
+  .book-modal {
+    padding: 18px;
+  }
+}
