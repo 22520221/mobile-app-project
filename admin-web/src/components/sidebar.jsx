@@ -7,7 +7,7 @@ import {
   History,
   Library,
 } from 'lucide-react'
-import './Sidebar.css'
+import './sidebar.css'
 
 const menuItems = [
   {
