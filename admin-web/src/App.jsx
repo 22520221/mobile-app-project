@@ -5,6 +5,7 @@ import Dashboard from './pages/Dashboard'
 import Books from './pages/Books'
 import Categories from './pages/Categories'
 import Users from './pages/Users'
+import ReadingHistory from './pages/ReadingHistory'
 import Login from './pages/Login'
 import ProtectedRoute from './components/ProtectedRoute'
 
@@ -31,10 +32,7 @@ function App() {
             <Route path="/books" element={<Books />} />
             <Route path="/categories" element={<Categories />} />
             <Route path="/users" element={<Users />} />
-            <Route
-              path="/reading-history"
-              element={<PlaceholderPage title="Lịch sử đọc" />}
-            />
+            <Route path="/reading-history" element={<ReadingHistory />} />
           </Route>
         </Route>
 
