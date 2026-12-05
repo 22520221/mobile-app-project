@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import AdminLayout from './layouts/AdminLayout'
 import Dashboard from './pages/Dashboard'
 import Books from './pages/Books'
+import Categories from './pages/Categories'
 import Login from './pages/Login'
 import ProtectedRoute from './components/ProtectedRoute'
 
@@ -27,10 +28,7 @@ function App() {
           <Route element={<AdminLayout />}>
             <Route path="/" element={<Dashboard />} />
             <Route path="/books" element={<Books />} />
-            <Route
-              path="/categories"
-              element={<PlaceholderPage title="Quản lý danh mục" />}
-            />
+            <Route path="/categories" element={<Categories />} />
             <Route
               path="/users"
               element={<PlaceholderPage title="Quản lý người dùng" />}
