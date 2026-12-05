@@ -1,5 +1,5 @@
-const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL || '/api'
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '/api'
+
 // Lấy JWT token đã lưu
 export function getToken() {
   return sessionStorage.getItem('admin_token')
@@ -46,24 +46,36 @@ export async function login(Email, Password) {
 // Hàm gọi API dùng chung
 export async function apiRequest(endpoint, options = {}) {
   const token = getToken()
+  const isFormData = options.body instanceof FormData
 
   const response = await fetch(`${API_BASE_URL}${endpoint}`, {
     ...options,
 
     headers: {
-      ...(options.body ? { 'Content-Type': 'application/json' } : {}),
+      ...(options.body && !isFormData
+        ? { 'Content-Type': 'application/json' }
+        : {}),
       ...options.headers,
       ...(token ? { Authorization: `Bearer ${token}` } : {}),
     },
   })
 
-  const data = await response.json()
+  const data = await response.json().catch(() => null)
 
   if (!response.ok) {
-    throw new Error(data.message || 'Lỗi khi gọi API')
+    if (response.status === 413) {
+      throw new Error('File vượt quá dung lượng cho phép của server')
+    }
+
+    throw new Error(data?.message || 'Lỗi khi gọi API')
   }
 
   return data
+}
+
+// Tạo đường dẫn API để tải file
+export function getApiUrl(endpoint) {
+  return `${API_BASE_URL}${endpoint}`
 }
 
 // Đăng xuất

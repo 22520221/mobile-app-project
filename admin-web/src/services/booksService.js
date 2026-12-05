@@ -1,5 +1,5 @@
 
-import { apiRequest } from './api'
+import { apiRequest, getApiUrl } from './api'
 
 // Lấy danh sách sách
 export function getBooks() {
@@ -32,4 +32,21 @@ export function deleteBook(id) {
   return apiRequest(`/books/${id}`, {
     method: 'DELETE',
   })
+}
+
+// Upload hoặc thay thế file EPUB
+export function uploadBookEpub(id, file) {
+  const formData = new FormData()
+
+  formData.append('epub', file)
+
+  return apiRequest(`/books/${id}/epub`, {
+    method: 'POST',
+    body: formData,
+  })
+}
+
+// Lấy đường dẫn tải file EPUB
+export function getBookDownloadUrl(id) {
+  return getApiUrl(`/books/${id}/download`)
 }

@@ -1,5 +1,4 @@
-
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 
 import {
   BookOpen,
@@ -17,6 +16,8 @@ import {
   createBook,
   updateBook,
   deleteBook,
+  uploadBookEpub,
+  getBookDownloadUrl,
 } from '../services/booksService'
 
 import BookTable from '../components/books/BookTable'
@@ -34,6 +35,11 @@ function Books() {
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
   const [deletingId, setDeletingId] = useState(null)
+  const [uploadingId, setUploadingId] = useState(null)
+  const [detailBook, setDetailBook] = useState(null)
+
+  const epubInputRef = useRef(null)
+  const uploadTargetRef = useRef(null)
 
   const [error, setError] = useState('')
   const [success, setSuccess] = useState('')
@@ -164,8 +170,119 @@ function Books() {
     }
   }
 
+
+// Xem chi tiết sách
+function handleView(book) {
+  setDetailBook(book)
+}
+
+// Đóng cửa sổ chi tiết
+function handleCloseDetail() {
+  setDetailBook(null)
+}
+
+// Mở trình chọn file EPUB
+function handleUpload(book) {
+  if (uploadingId !== null) return
+
+  uploadTargetRef.current = book
+
+  if (epubInputRef.current) {
+    epubInputRef.current.value = ''
+    epubInputRef.current.click()
+  }
+}
+
+// Xử lý file EPUB được chọn
+async function handleEpubFileChange(event) {
+  const file = event.target.files?.[0]
+  const book = uploadTargetRef.current
+
+  event.target.value = ''
+  uploadTargetRef.current = null
+
+  if (!file || !book || uploadingId !== null) return
+
+  // Kiểm tra định dạng file
+  if (!file.name.toLowerCase().endsWith('.epub')) {
+    window.alert('Vui lòng chọn file có định dạng EPUB.')
+    return
+  }
+
+  // Giới hạn dung lượng phù hợp với Nginx hiện tại
+  const maxFileSize = 900 * 1024
+
+  if (file.size > maxFileSize) {
+    window.alert('Vui lòng chọn file EPUB không vượt quá 900 KiB.')
+    return
+  }
+
+  if (file.size === 0) {
+    window.alert('File EPUB không có dữ liệu.')
+    return
+  }
+
+  // Xác nhận nếu sách đã có EPUB
+  if (book.EpubStoragePath) {
+    const confirmed = window.confirm(
+      `Bạn có muốn thay thế file EPUB của sách "${book.Title}" không?`
+    )
+
+    if (!confirmed) return
+  }
+
+  try {
+    setUploadingId(book.BookID)
+    setError('')
+    setSuccess('')
+
+    await uploadBookEpub(book.BookID, file)
+
+    setSuccess(
+      book.EpubStoragePath
+        ? 'Thay thế file EPUB thành công.'
+        : 'Upload file EPUB thành công.'
+    )
+
+    await fetchBooks()
+  } catch (err) {
+    window.alert(
+      err.message || 'Không thể upload file EPUB.'
+    )
+  } finally {
+    setUploadingId(null)
+  }
+}
+
+// Tải xuống file EPUB
+function handleDownload(book) {
+  if (!book.EpubStoragePath) {
+    window.alert('Sách chưa có file EPUB.')
+    return
+  }
+
+  const downloadUrl = getBookDownloadUrl(book.BookID)
+
+  const link = document.createElement('a')
+
+  link.href = downloadUrl
+  link.target = '_blank'
+  link.rel = 'noopener noreferrer'
+
+  document.body.appendChild(link)
+  link.click()
+  link.remove()
+}
+
   return (
     <div className="books-page">
+      <input
+        ref={epubInputRef}
+        type="file"
+        accept=".epub,application/epub+zip"
+        onChange={handleEpubFileChange}
+        hidden
+      />
       <div className="books-heading">
         <div>
           <h1>Quản lý sách</h1>
@@ -285,10 +402,136 @@ function Books() {
             books={filteredBooks}
             onEdit={handleEdit}
             onDelete={handleDelete}
+            onView={handleView}
+            onUpload={handleUpload}
+            onDownload={handleDownload}
             deletingId={deletingId}
+            uploadingId={uploadingId}
           />
         ) : null}
-      </section>
+      </section>  
+
+
+{/* Cửa sổ chi tiết sách */}
+{detailBook && (
+  <div className="book-modal-overlay">
+    <div className="book-modal">
+      <div className="book-modal-heading">
+        <div>
+          <h2>Chi tiết sách</h2>
+          <p>Thông tin sách trong thư viện.</p>
+        </div>
+
+        <button
+          type="button"
+          className="book-modal-close"
+          onClick={handleCloseDetail}
+          aria-label="Đóng"
+        >
+          ×
+        </button>
+      </div>
+
+      <div className="book-detail-content">
+        <div className="book-detail-row">
+          <span>Mã sách</span>
+          <strong>#{detailBook.BookID}</strong>
+        </div>
+
+        <div className="book-detail-row">
+          <span>Tên sách</span>
+          <strong>{detailBook.Title}</strong>
+        </div>
+
+        <div className="book-detail-row">
+          <span>Tác giả</span>
+          <strong>
+            {detailBook.Author || 'Chưa cập nhật'}
+          </strong>
+        </div>
+
+        <div className="book-detail-row">
+          <span>Danh mục</span>
+          <strong>
+            {detailBook.CategoryName || 'Chưa phân loại'}
+          </strong>
+        </div>
+
+        <div className="book-detail-row">
+          <span>Ngôn ngữ</span>
+          <strong>
+            {detailBook.Language || 'Chưa cập nhật'}
+          </strong>
+        </div>
+
+        <div className="book-detail-row">
+          <span>File EPUB</span>
+          <strong>
+            {detailBook.EpubOriginalName || 'Chưa có file'}
+          </strong>
+        </div>
+
+        <div className="book-detail-row">
+          <span>Dung lượng</span>
+          <strong>
+            {detailBook.EpubSizeBytes != null
+              ? `${(
+                  Number(detailBook.EpubSizeBytes) / 1024
+                ).toFixed(2)} KiB`
+              : 'Chưa cập nhật'}
+          </strong>
+        </div>
+
+        <div className="book-detail-row">
+          <span>Ngày tạo</span>
+          <strong>
+            {detailBook.CreatedAt
+              ? new Date(detailBook.CreatedAt)
+                  .toLocaleString('vi-VN')
+              : '—'}
+          </strong>
+        </div>
+
+        <div className="book-detail-row">
+          <span>Cập nhật lần cuối</span>
+          <strong>
+            {detailBook.UpdatedAt
+              ? new Date(detailBook.UpdatedAt)
+                  .toLocaleString('vi-VN')
+              : '—'}
+          </strong>
+        </div>
+
+        <div className="book-detail-description">
+          <strong>Mô tả</strong>
+          <p>
+            {detailBook.Description || 'Chưa có mô tả.'}
+          </p>
+        </div>
+      </div>
+
+      <div className="book-form-actions">
+        <button
+          type="button"
+          className="book-form-cancel"
+          onClick={handleCloseDetail}
+        >
+          Đóng
+        </button>
+
+        {detailBook.EpubStoragePath && (
+          <button
+            type="button"
+            className="book-form-submit"
+            onClick={() => handleDownload(detailBook)}
+          >
+            Tải EPUB
+          </button>
+        )}
+      </div>
+    </div>
+  </div>
+)}
 
       {showForm && (
         <div className="book-modal-overlay">

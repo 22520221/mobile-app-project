@@ -550,3 +550,136 @@
     padding: 18px;
   }
 }
+
+
+/* =========================================
+   Các nút thao tác EPUB và chi tiết sách
+   ========================================= */
+
+.book-view-button,
+.book-upload-button,
+.book-download-button {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+/* Nút xem chi tiết */
+.book-view-button {
+  background: #f1f5f9;
+  color: #64748b;
+}
+
+.book-view-button:hover {
+  background: #e2e8f0;
+}
+
+/* Nút upload EPUB */
+.book-upload-button {
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.book-upload-button:hover {
+  background: #dbeafe;
+}
+
+/* Nút download EPUB */
+.book-download-button {
+  background: #ecfdf5;
+  color: #059669;
+}
+
+.book-download-button:hover {
+  background: #d1fae5;
+}
+
+/* Trạng thái vô hiệu hóa */
+.book-actions button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.book-actions button {
+  flex-shrink: 0;
+}
+
+.book-actions {
+  gap: 6px;
+}
+
+
+/* =========================================
+   Cửa sổ chi tiết sách
+   ========================================= */
+
+.book-detail-content {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 20px;
+}
+
+.book-detail-row {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr);
+  align-items: start;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.book-detail-row > span {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.book-detail-row > strong {
+  color: #334155;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.book-detail-description {
+  margin-top: 18px;
+  padding: 15px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #f8fafc;
+}
+
+.book-detail-description strong {
+  display: block;
+  margin-bottom: 8px;
+  color: #334155;
+  font-size: 14px;
+}
+
+.book-detail-description p {
+  margin: 0;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Responsive cho cửa sổ chi tiết */
+@media (max-width: 640px) {
+  .book-detail-row {
+    grid-template-columns: 100px minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .book-modal {
+    box-sizing: border-box;
+  }
+}
