@@ -4,6 +4,7 @@ import AdminLayout from './layouts/AdminLayout'
 import Dashboard from './pages/Dashboard'
 import Books from './pages/Books'
 import Categories from './pages/Categories'
+import Users from './pages/Users'
 import Login from './pages/Login'
 import ProtectedRoute from './components/ProtectedRoute'
 
@@ -29,10 +30,7 @@ function App() {
             <Route path="/" element={<Dashboard />} />
             <Route path="/books" element={<Books />} />
             <Route path="/categories" element={<Categories />} />
-            <Route
-              path="/users"
-              element={<PlaceholderPage title="Quản lý người dùng" />}
-            />
+            <Route path="/users" element={<Users />} />
             <Route
               path="/reading-history"
               element={<PlaceholderPage title="Lịch sử đọc" />}
